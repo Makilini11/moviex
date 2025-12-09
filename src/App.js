@@ -1,23 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+// import MoviesGrid from "./components/MoviesGrid"; // make sure spelling is correct
+import { lazy, Suspense } from "react";
+
+const MoviesGrid = lazy(() =>
+  new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(import("./components/MovieGrid")); // make sure filename is exactly MoviesGrid.js
+    }, 2000); // 2 seconds delay
+  })
+);
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <div className="container">
+        <Header />
+        <Suspense fallback={<div className="loader">Loading movies...</div>}>
+          <MoviesGrid />
+        </Suspense>
+      </div>
+      <Footer />
     </div>
   );
 }
